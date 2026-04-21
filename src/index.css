@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap");
+
+:root {
+  --cream: #f5f0e8;
+  --brown: #5c3d2e;
+  --dark-brown: #3b2415;
+  --burgundy: #7a3b2e;
+  --light-brown: #c8a882;
+  --text-dark: #2c1810;
+  --text-mid: #6b4c3b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+}
+
+img {
+  max-width: 100%;
+}
