@@ -1,47 +1,56 @@
 import React, { useState } from "react";
 import "./Navbar.css";
+import { Link, NavLink } from "react-router-dom";
+import { FaSignInAlt, FaUserPlus } from "react-icons/fa";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="navbar-bakery">
+    <nav className="navbar-bakery fixed-top">
       <div className="navbar-container">
-        {/* Logo */}
         <div className="navbar-logo">
           <span className="logo-icon">🥐</span>
           <div className="logo-text">
-            <h1>BAKERY</h1>
+            <h1>M-Bakes Studio</h1>
             <p>Handcrafted with Love</p>
           </div>
         </div>
 
-        {/* Nav Links */}
         <ul className={`navbar-links ${menuOpen ? "open" : ""}`}>
           <li>
-            <a href="#home">Home</a>
+            <NavLink to="/home">Home</NavLink>
           </li>
           <li>
-            <a href="#menu">Menu</a>
+            <NavLink to="/parent">Menu</NavLink>
           </li>
           <li>
-            <a href="#about">About</a>
+            <NavLink to="/about">About</NavLink>
           </li>
           <li>
-            <a href="#contact">Contact Us</a>
+            <NavLink to="/visitus">Visit Us</NavLink>
           </li>
         </ul>
 
-        {/* CTA + Hamburger */}
         <div className="navbar-right">
           <a href="#order" className="btn-order">
             Order Now
           </a>
-          <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+          <div className="auth-icons">
+            <NavLink to="/login" title="Sign In">
+              <FaSignInAlt />
+            </NavLink>
+            <NavLink to="/register" title="Sign Up">
+              <FaUserPlus />
+            </NavLink>
+          </div>
+
+          {/* Hamburger */}
+          {/* <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </button> */}
         </div>
       </div>
     </nav>

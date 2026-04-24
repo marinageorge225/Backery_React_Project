@@ -166,3 +166,20 @@ body {
     display: flex;
   }
 }
+/* Auth Icons */
+.auth-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-icons a {
+  color: var(--text-mid);
+  font-size: 1.1rem;
+  transition: 0.2s;
+}
+
+.auth-icons a:hover {
+  color: var(--burgundy);
+  transform: scale(1.1);
+}
