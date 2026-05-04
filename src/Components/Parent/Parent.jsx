@@ -2,21 +2,47 @@ import React, { useEffect, useState } from "react";
 import Card from "../Card/Card";
 import "./Parent.css";
 import Loader from "../Loader/Loader";
+import axios from "axios";
 
 const Parent = () => {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
+  const [errorMsg, setErrorMsg] = useState(null);
   //component did mount
-  async function getProducts() {
-    let data = await fetch("http://localhost/bakery-api/products.php");
-    data = await data.json();
-    console.log(data);
-    setIsLoading(false);
-    setProducts(data);
-  }
+  // async function getProducts() {
+  //   // let data = await fetch("http://localhost/bakery-api/products.php");
+  //   // data = await data.json();
+  //   // console.log(data);
+  //   // setIsLoading(false);
+  //   // setProducts(data);
+  //   setIsLoading(true);
+  //   let { data } = await axios.get("http://localhost/bakery-api/products.php");
+  //   setIsLoading(false);
+  //   setProducts(data);
+  // }
 
   useEffect(() => {
+    async function getProducts() {
+      // let data = await fetch("http://localhost/bakery-api/products.php");
+      // data = await data.json();
+      // console.log(data);
+      // setIsLoading(false);
+      // setProducts(data);
+      setIsLoading(true);
+      try {
+        let { data } = await axios.get(
+          "http://localhost/bakery-api/products.php",
+        );
+        // setIsLoading(false);
+        setProducts(data);
+      } catch (error) {
+        console.log(error.message);
+        setErrorMsg("Failed to fetch products");
+        // setIsLoading(false);
+      } finally {
+        setIsLoading(false);
+      }
+    }
     getProducts();
   }, []);
 
@@ -38,6 +64,8 @@ const Parent = () => {
     <>
       {isLoading ? (
         <Loader />
+      ) : errorMsg ? (
+        <p className="error">{errorMsg}</p>
       ) : (
         <section className="menu-section" id="order">
           <div className="menu-header">

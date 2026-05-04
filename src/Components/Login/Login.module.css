@@ -1,0 +1,277 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap");
+
+/* ─── NEW COLOR PALETTE ─── */
+:root {
+  --cream: #f5f0e8;
+  --brown: #5c3d2e;
+  --dark-brown: #3b2415;
+  --burgundy: #7a3b2e;
+  --light-brown: #c8a882;
+  --text-dark: #2c1810;
+  --text-mid: #6b4c3b;
+  --card-bg: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── RESET ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── PAGE BACKGROUND ─── */
+.container {
+  min-height: 100vh;
+  background-color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft glowing background */
+.container::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(200, 168, 130, 0.25),
+    transparent 70%
+  );
+  top: -150px;
+  right: -150px;
+  filter: blur(80px);
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(122, 59, 46, 0.15), transparent 70%);
+  bottom: -120px;
+  left: -120px;
+  filter: blur(80px);
+}
+
+/* ─── NAV TABS ─── */
+.row {
+  width: 100%;
+  max-width: 440px;
+}
+
+.row ul {
+  list-style: none;
+  display: flex;
+}
+
+.row ul li {
+  flex: 1;
+}
+
+.row ul li a {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 0.9rem;
+  position: relative;
+  transition: 0.3s;
+}
+
+.row ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--brown);
+  transition: 0.3s;
+}
+
+.row ul li a:hover {
+  color: var(--brown);
+}
+
+.row ul li a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.row ul li a.active {
+  color: var(--dark-brown);
+}
+
+.row ul li a.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ─── LOGIN CARD ─── */
+.col-md-6 {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  margin-top: 10px;
+  animation: floatCard 6s ease-in-out infinite;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(92, 61, 46, 0.1) inset;
+}
+
+/* floating animation */
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ─── FORM HEADING ─── */
+.form-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.8rem;
+  color: var(--dark-brown);
+  margin-bottom: 2rem;
+}
+
+/* ─── INPUTS ─── */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--text-mid);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 5px;
+  border-radius: 8px;
+  outline: none;
+  border: 1px solid var(--light-brown);
+  background: #fff;
+  color: var(--text-dark);
+  transition: 0.3s;
+}
+
+.form-control::placeholder {
+  color: var(--text-mid);
+  font-style: italic;
+}
+
+.form-control:hover {
+  box-shadow: 0 4px 10px rgba(92, 61, 46, 0.1);
+}
+
+.form-control:focus {
+  border-color: var(--brown);
+  box-shadow:
+    0 0 0 2px rgba(92, 61, 46, 0.15),
+    0 8px 20px rgba(92, 61, 46, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ─── BUTTON ─── */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--brown), var(--burgundy));
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+/* shine effect */
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.btn-primary:hover::before {
+  animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+  100% {
+    left: 130%;
+  }
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(92, 61, 46, 0.3);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ─── FORGOT PASSWORD ─── */
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 0.7rem;
+  margin-top: -10px;
+  color: var(--text-mid);
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  color: var(--brown);
+}
+
+/* ─── FOOTER ─── */
+.login-footer {
+  margin-top: 20px;
+  font-size: 0.65rem;
+  color: rgba(44, 24, 16, 0.5);
+  text-align: center;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 500px) {
+  .col-md-6 {
+    padding: 2rem 1.5rem;
+  }
+}

@@ -11,9 +11,7 @@ const stats = [
 const About = () => {
   return (
     <section className="about-section" id="about-us">
-      {/* Top: Split layout */}
       <div className="about-inner">
-        {/* Left: Images collage */}
         <div className="about-images">
           <div className="about-img-main">
             <img
@@ -37,7 +35,6 @@ const About = () => {
           </div>
         </div>
 
-        {/* Right: Text */}
         <div className="about-text">
           <span className="about-eyebrow">Our Story</span>
           <h2 className="about-title">
@@ -89,7 +86,6 @@ const About = () => {
         </div>
       </div>
 
-      {/* Stats bar */}
       <div className="about-stats">
         {stats.map((s, i) => (
           <div className="stat-item" key={i}>
