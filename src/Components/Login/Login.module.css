@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap");
 
-/* ─── NEW COLOR PALETTE ─── */
-:root {
+.container {
   --cream: #f5f0e8;
   --brown: #5c3d2e;
   --dark-brown: #3b2415;
@@ -10,19 +9,7 @@
   --text-dark: #2c1810;
   --text-mid: #6b4c3b;
   --card-bg: rgba(255, 255, 255, 0.7);
-}
 
-/* ─── RESET ─── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-/* ─── PAGE BACKGROUND ─── */
-.container {
   min-height: 100vh;
   background-color: var(--cream);
   display: flex;
@@ -33,6 +20,7 @@
   color: var(--text-dark);
   position: relative;
   overflow: hidden;
+  padding: 20px;
 }
 
 /* soft glowing background */
@@ -49,6 +37,7 @@
   top: -150px;
   right: -150px;
   filter: blur(80px);
+  z-index: 0;
 }
 
 .container::after {
@@ -60,17 +49,20 @@
   bottom: -120px;
   left: -120px;
   filter: blur(80px);
+  z-index: 0;
 }
 
-/* ─── NAV TABS ─── */
 .row {
   width: 100%;
   max-width: 440px;
+  z-index: 1;
 }
 
 .row ul {
   list-style: none;
   display: flex;
+  padding: 0;
+  margin: 0;
 }
 
 .row ul li {
@@ -120,8 +112,7 @@
   left: 0;
 }
 
-/* ─── LOGIN CARD ─── */
-.col-md-6 {
+.card {
   width: 100%;
   max-width: 440px;
   padding: 2.5rem;
@@ -133,9 +124,9 @@
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.1),
     0 0 0 1px rgba(92, 61, 46, 0.1) inset;
+  z-index: 1;
 }
 
-/* floating animation */
 @keyframes floatCard {
   0%,
   100% {
@@ -146,47 +137,76 @@
   }
 }
 
-/* ─── FORM HEADING ─── */
-.form-heading {
+.formHeading {
   font-family: "Cormorant Garamond", serif;
   font-size: 1.8rem;
   color: var(--dark-brown);
   margin-bottom: 2rem;
+  text-align: center;
 }
 
-/* ─── INPUTS ─── */
-.form-group {
-  margin-bottom: 1.5rem;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.form-group label {
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.formGroup label {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   color: var(--text-mid);
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
-.form-control {
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: 12px;
+  color: var(--light-brown);
+}
+
+.formControl {
   width: 100%;
-  padding: 0.75rem;
-  margin-top: 5px;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
   border-radius: 8px;
   outline: none;
   border: 1px solid var(--light-brown);
   background: #fff;
   color: var(--text-dark);
   transition: 0.3s;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
 }
 
-.form-control::placeholder {
-  color: var(--text-mid);
+.formControl::placeholder {
+  color: var(--light-brown);
   font-style: italic;
+  opacity: 0.7;
 }
 
-.form-control:hover {
+.formControl:hover {
   box-shadow: 0 4px 10px rgba(92, 61, 46, 0.1);
 }
 
-.form-control:focus {
+.formControl:focus {
   border-color: var(--brown);
   box-shadow:
     0 0 0 2px rgba(92, 61, 46, 0.15),
@@ -194,8 +214,34 @@
   transform: translateY(-1px);
 }
 
-/* ─── BUTTON ─── */
-.btn-primary {
+.visibilityToggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--light-brown);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.visibilityToggle:hover {
+  color: var(--brown);
+}
+
+.forgotLink {
+  font-size: 0.7rem;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.forgotLink:hover {
+  color: var(--brown);
+}
+
+.btnPrimary {
   width: 100%;
   padding: 0.9rem;
   margin-top: 1rem;
@@ -209,10 +255,15 @@
   position: relative;
   overflow: hidden;
   transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
 }
 
-/* shine effect */
-.btn-primary::before {
+.btnPrimary::before {
   content: "";
   position: absolute;
   top: 0;
@@ -228,7 +279,7 @@
   transform: skewX(-25deg);
 }
 
-.btn-primary:hover::before {
+.btnPrimary:hover:not(:disabled)::before {
   animation: shine 0.8s forwards;
 }
 
@@ -238,40 +289,57 @@
   }
 }
 
-.btn-primary:hover {
+.btnPrimary:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(92, 61, 46, 0.3);
 }
 
-.btn-primary:active {
+.btnPrimary:active:not(:disabled) {
   transform: scale(0.98);
 }
 
-/* ─── FORGOT PASSWORD ─── */
-.forgot-link {
-  display: block;
-  text-align: right;
-  font-size: 0.7rem;
-  margin-top: -10px;
+.btnPrimary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loginFooter {
+  margin-top: 24px;
+  font-size: 0.75rem;
   color: var(--text-mid);
-  text-decoration: none;
-}
-
-.forgot-link:hover {
-  color: var(--brown);
-}
-
-/* ─── FOOTER ─── */
-.login-footer {
-  margin-top: 20px;
-  font-size: 0.65rem;
-  color: rgba(44, 24, 16, 0.5);
   text-align: center;
 }
 
-/* ─── RESPONSIVE ─── */
+.loginFooter a {
+  color: var(--brown);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.loginFooter a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 500px) {
-  .col-md-6 {
+  .card {
     padding: 2rem 1.5rem;
+  }
+  .container {
+    padding: 10px;
   }
 }

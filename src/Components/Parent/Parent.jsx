@@ -30,9 +30,7 @@ const Parent = () => {
       // setProducts(data);
       setIsLoading(true);
       try {
-        let { data } = await axios.get(
-          "http://localhost/bakery-api/products.php",
-        );
+        let { data } = await axios.get("http://localhost:3000/api/products");
         // setIsLoading(false);
         setProducts(data);
       } catch (error) {
